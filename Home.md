@@ -1,1 +1,1 @@
-Welcome to the sapyens wiki!
+[Releasing](Releasing)
