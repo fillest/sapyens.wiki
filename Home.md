@@ -1,1 +1,1 @@
-[Releasing](wiki/Releasing)
+[[Releasing]]
