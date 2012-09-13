@@ -3,7 +3,7 @@
 
 ##Setup
 1. `cd` to you project
-1. Add entry point to setup.py
+1. Add entry point to setup.py:
 ```python
 setup(name = 'mypackage',
     #...
@@ -14,34 +14,34 @@ setup(name = 'mypackage',
     """,
 ```
 1. Create migration dir, e.g. `mypackage/data/migrations`
-1. Update your config
+1. Update your config:
 ```ini
 [app:main]
 #...
 sapyens.migrate.dir_path = mypackage/data/migrations
 #sapyens.migrate.table_name = some_name #if you want to change default name 'migrations'
 ```
-1. Make the script available as "migrate" in environment
+1. Make the script available as "migrate" in environment:
 ```bash
 pip install -e .
 ```
 
 ##Usage
 1. Create some cool migration, e.g. `mypackage/data/migrations/0001_init.sql`
-1. Run `migrate dev.ini` (pass your config). You should see something like
+1. Run `migrate dev.ini` (pass your config). You should see something like:
 ```
 (venv)f@host:~/proj/mypackage$ migrate dev.ini
 2012-09-13 02:30:12,853 INFO  [sapyens.migrate][MainThread] Creating migration table 'migrations'
 2012-09-13 02:30:13,009 INFO  [sapyens.migrate][MainThread] Applying migration mypackage/data/migrations/0001_init.sql
 ```
 1. Script detects the order by sorting file names, so increment number: `.../0002_blah.sql`
-1. During development you will likely make actual changes in pgAdmin first and then dump them to a file, so on next `migrate` you will get an error. To "mark" such migration as already applied, you can force migration record creation without actually applying its content
+1. During development you will likely make actual changes in pgAdmin first and then dump them to a file, so on next `migrate` you will get an error. To "mark" such migration as already applied, you can force migration record creation without actually applying its content:
 ```bash
 migrate dev.ini -fw mypackage/data/migrations/0001_init.sql
 ```
 
 ## Logging
-**sapyens.migrate** uses standard Python logging. During local development you may keep your Pyramid root logger with INFO level, but in production you may want to switch it to WARN, so to see migration messages during deploy you can modify you config accordingly
+**sapyens.migrate** uses standard Python logging. During local development you may keep your Pyramid root logger with INFO level, but in production you may want to switch it to WARN, so to see migration messages during deploy you can modify your config accordingly:
 ```ini
 [loggers]
 keys = root, mypackage, sqlalchemy, migrate
