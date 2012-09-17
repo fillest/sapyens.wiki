@@ -34,7 +34,11 @@ pip install -e .
 2012-09-13 02:30:12,853 INFO  [sapyens.migrate][MainThread] Creating migration table 'migrations'
 2012-09-13 02:30:13,009 INFO  [sapyens.migrate][MainThread] Applying migration mypackage/data/migrations/0001_init.sql
 ```
-1. Script detects the order by sorting file names, so increment number: `.../0002_blah.sql`
+1. Script detects the order by sorting file names, so increment number: `0002_blah.sql`. You may use `--create-next` (or `-cn` shortcut) to automate file creation:
+```
+(venv)f@host:~/proj/mypackage$ migrate dev.ini -cn "change some table"
+2012-09-18 00:40:35,997 INFO  [sapyens.migrate][MainThread] Creating file mypackage/data/migrations/0002_change_some_table.sql
+```
 1. During development you will likely make actual changes in pgAdmin first and then dump them to a file, so on next `migrate` you will get an error. To "mark" such migration as already applied, you can force migration record creation without actually applying its content:
 ```bash
 migrate dev.ini -fw mypackage/data/migrations/0001_init.sql
