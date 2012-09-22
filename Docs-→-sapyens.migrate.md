@@ -1,5 +1,5 @@
 ##About
-**sapyens.migrate** is for plain SQL migration. No fragile magic, just files with SQL code and a table in a database with records of migrations that have been already applied. Particularly handy with reflection for ORM boilerplate minimization.
+**sapyens.migrate** is for plain SQL migration. No fragile magic, just files with SQL code and a table in a database with records of migrations that have been already applied. Particularly handy with [reflection](http://docs.sqlalchemy.org/en/rel_0_7/orm/extensions/declarative.html#using-reflection-with-declarative) for ORM boilerplate minimization.
 
 ##Setup
 1. `cd` to you project
@@ -39,9 +39,12 @@ pip install -e .
 (venv)f@host:~/proj/mypackage$ migrate dev.ini -cn "change some table"
 2012-09-18 00:40:35,997 INFO  [sapyens.migrate][MainThread] Creating file mypackage/data/migrations/0002_change_some_table.sql
 ```
-1. During development you will likely make actual changes in pgAdmin first and then dump them to a file, so on next `migrate` you will get an error. To "mark" such migration as already applied, you can force migration record creation without actually applying its content:
+1. During development you may make actual changes in [pgAdmin](http://www.pgadmin.org/) first and then dump generated SQL to a file, so on next `migrate` you will get an error. To "mark" such migration as already applied, you can force migration record creation without actually applying its content (with `--force-write` or `-fw`):
 ```bash
-migrate dev.ini -fw mypackage/data/migrations/0001_init.sql
+#you can use index
+migrate dev.ini -fw 1 2
+#or path
+migrate dev.ini -fw mypackage/data/migrations/0001_init.sql mypackage/data/migrations/0002_blah.sql
 ```
 
 ## Logging
