@@ -27,7 +27,7 @@ pip install -e .
 ```
 
 ##Usage
-1. Create some cool migration, e.g. `mypackage/data/migrations/0001_init.sql`
+1. Create your migration, e.g. `mypackage/data/migrations/0001_init.sql`
 1. Run `migrate dev.ini` (pass your config). You should see something like:
 ```
 (venv)f@host:~/proj/mypackage$ migrate dev.ini
