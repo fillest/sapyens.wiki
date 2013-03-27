@@ -46,6 +46,7 @@ migrate dev.ini -fw 1 2
 #or path
 migrate dev.ini -fw mypackage/data/migrations/0001_init.sql mypackage/data/migrations/0002_blah.sql
 ```
+1. `migrate --help` to view arguments summary
 
 ## Logging
 **sapyens.migrate** uses standard Python logging. During local development you may keep your Pyramid root logger with INFO level, but in production you may want to switch it to WARN, so to see migration messages during deploy you can modify your config accordingly:
