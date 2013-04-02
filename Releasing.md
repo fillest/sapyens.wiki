@@ -1,4 +1,4 @@
-```
+```bash
 grep version setup.py && git tag | tail -1
 git log --decorate --all --oneline --graph `git tag | tail -1`..HEAD
 #edit changelog
