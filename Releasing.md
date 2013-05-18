@@ -9,6 +9,7 @@ python setup.py sdist register upload
 
 git tag v.<current version from setup.py>
 #increment verion in setup.py
+git diff
 git add setup.py && git commit -m "update version"
 git push --tags
 ```
