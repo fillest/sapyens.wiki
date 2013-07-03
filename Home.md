@@ -2,7 +2,8 @@
 
 ***
 
-[[Releasing]] (dev stuff)
+### Development
+[[Releasing]]
 
 ### Testing
 Setup:
