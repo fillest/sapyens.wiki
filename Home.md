@@ -16,5 +16,5 @@ pip install pyramid mock wtforms sqlalchemy psycopg2
 
 Run:
 ```bash
-python -m unittest --verbose --failfast --catch sapyens.tests
+python -m unittest discover -v --failfast --catch -s src/sapyens/tests/ -p '*.py'
 ```
