@@ -11,7 +11,7 @@ Setup:
 virtualenv venv
 . venv/bin/activate
 pip install -e .
-pip install pyramid mock wtforms sqlalchemy
+pip install pyramid mock wtforms sqlalchemy psycopg2
 ```
 
 Run:
