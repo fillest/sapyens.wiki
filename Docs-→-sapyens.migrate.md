@@ -35,24 +35,27 @@ This system is handy with [reflection](http://docs.sqlalchemy.org/en/rel_0_8/orm
 ##Usage and workflow
 1. Create your migration, e.g. `mypackage/db/migrations/0001_init.sql` (you can do it also by executing `migrate home.ini --create-next init`)
 1. Run `migrate dev.ini` (pass your config). You should see something like:
-```text
-(venv)f@host:~/proj/mypackage$ migrate dev.ini
-2012-09-13 02:30:12,853 INFO  [sapyens.migrate][MainThread] Creating migration table 'migrations'
-2012-09-13 02:30:13,009 INFO  [sapyens.migrate][MainThread] Applying migration mypackage/db/migrations/0001_init.sql
-```
+
+ ```text
+ (venv)f@host:~/proj/mypackage$ migrate dev.ini
+ 2012-09-13 02:30:12,853 INFO  [sapyens.migrate][MainThread] Creating migration table 'migrations'
+ 2012-09-13 02:30:13,009 INFO  [sapyens.migrate][MainThread] Applying migration mypackage/db/migrations/0001_init.sql
+ ```
 1. Script detects the order of the migrations by sorting file names, so increment number for the next one: `0002_blah.sql`. You may use `--create-next` (or `-cn` shortcut) to automate file creation:
-```text
-(venv)f@host:~/proj/mypackage$ migrate dev.ini -cn "change some table"
-2012-09-18 00:40:35,997 INFO  [sapyens.migrate][MainThread] Creating file mypackage/db/migrations/0002_change_some_table.sql
-```
+
+ ```text
+ (venv)f@host:~/proj/mypackage$ migrate dev.ini -cn "change some table"
+ 2012-09-18 00:40:35,997 INFO  [sapyens.migrate][MainThread] Creating file mypackage/db/migrations/0002_change_some_table.sql
+ ```
 1. During development you may make actual changes in [pgAdmin](http://www.pgadmin.org/) first and then dump generated SQL to a file, so on next `migrate` you will get an error (bacause of applying changes that are already applied). To "mark" such migration as already applied, you can force migration record creation without actually applying its content (with `--force-write` or `-fw`):
-```bash
-#you can use index
-migrate dev.ini -fw 1 2
-#or path
-migrate dev.ini -fw mypackage/db/migrations/0001_init.sql mypackage/db/migrations/0002_blah.sql
-```
-1. `migrate --help` to view arguments summary
+
+ ```bash
+ #you can use index
+ migrate dev.ini -fw 1 2
+ #or path
+ migrate dev.ini -fw mypackage/db/migrations/0001_init.sql mypackage/db/migrations/0002_blah.sql
+ ```
+1. `migrate --help` to view other arguments and summary
 
 ## Logging
 **sapyens.migrate** uses standard Python logging. During local development you may keep your Pyramid root logger with INFO level, but in production you may want to switch it to WARN, so to see migration messages during deploy you can modify your config accordingly:
