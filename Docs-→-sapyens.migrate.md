@@ -7,27 +7,30 @@ This system is handy with [reflection](http://docs.sqlalchemy.org/en/rel_0_8/orm
 
 1. `cd` to you project
 1. Add entry point to setup.py:
-```python
-setup(name = 'mypackage',
-    #...
-    entry_points = """
-        #...
-        [console_scripts]
-            migrate = sapyens.migrate:run
-    """,
-```
+
+ ```python
+ setup(name = 'mypackage',
+      #...
+      entry_points = """
+          #...
+          [console_scripts]
+              migrate = sapyens.migrate:run
+      """,
+ ```
 1. Create migration dir, e.g. `mypackage/db/migrations`
 1. Update your config:
-```ini
-[app:main]
-#...
-sapyens.migrate.dir_path = mypackage/db/migrations
-#sapyens.migrate.table_name = some_name #if you want to change default name 'migrations'
-```
+
+ ```ini
+ [app:main]
+ #...
+ sapyens.migrate.dir_path = mypackage/db/migrations
+ #sapyens.migrate.table_name = some_name #if you want to change default name 'migrations'
+ ```
 1. Make the script available as "migrate" in environment:
-```bash
-pip install -e .
-```
+
+ ```bash
+ pip install -e .
+ ```
 
 ##Usage and workflow
 1. Create your migration, e.g. `mypackage/db/migrations/0001_init.sql` (you can do it also by executing `migrate home.ini --create-next init`)
