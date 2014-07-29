@@ -1,5 +1,7 @@
 ##About
-**sapyens.migrate** manages plain SQL migration. No fragile magic, just files with SQL statements and a table in a database with records of migrations that have been already applied. Especially handy with [reflection](http://docs.sqlalchemy.org/en/rel_0_8/orm/extensions/declarative.html#using-reflection-with-declarative) for ORM boilerplate minimization.
+**sapyens.migrate** manages SQL migrations. Migrations are plain files with SQL statements. They are tracked in a database table (a record is created for each applied migration).
+
+This system is handy with [reflection](http://docs.sqlalchemy.org/en/rel_0_8/orm/extensions/declarative.html#using-reflection-with-declarative) for ORM boilerplate minimization.
 
 ##Setup
 1. `cd` to you project
