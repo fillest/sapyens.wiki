@@ -62,6 +62,7 @@ This system is handy with [reflection](http://docs.sqlalchemy.org/en/rel_0_8/orm
 ```ini
 [loggers]
 keys = root, mypackage, sqlalchemy, migrate
+
 [logger_migrate]
 level = INFO
 handlers = 
