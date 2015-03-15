@@ -9,7 +9,13 @@ source venv/bin/activate
 pip install git+https://github.com/fillest/sapyens.git#egg=sapyens
 #or just "pip install sapyens" if you need more stable but older package
 
+#install fresh requirements (versions are not frozen):
 pip install -r $(python -c "import imp; print imp.find_module('sapyens')[1]")/requirements_project_fresh.txt
 
+#finally create project files using sapyens scaffold:
 $(python -c "import imp; print imp.find_module('sapyens')[1]")/create_project.sh ${_proj_name}
+
+#edit development.ini and run your app:
+./run development.ini
+#(this script uses watchdog package so your app will be auto-restarted when you edit-save your app sources)
 ```
