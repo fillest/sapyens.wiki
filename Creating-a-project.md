@@ -1,15 +1,15 @@
 ```bash
 #Make a directory named as your project package, e.g. `hello_world`:
 _proj_name=hello_world
-mkdir proj/$(_proj_name)
-cd proj/$(_proj_name)
+mkdir proj/${_proj_name}
+cd proj/${_proj_name}
 
 virtualenv --no-site-packages venv
 source venv/bin/activate
 pip install git+https://github.com/fillest/sapyens.git
 #or just "pip install sapyens" if you need more stable but older package
 
-pip install -r $(python -c "import imp; print imp.find_module('sapyens')[1]")/../../requirements_project_fresh.txt
+pip install -r $(python -c "import imp; print imp.find_module('sapyens')[1]")/requirements_project_fresh.txt
 
-$(python -c "import imp; print imp.find_module('sapyens')[1]")/../../create_project.sh $(_proj_name)
+$(python -c "import imp; print imp.find_module('sapyens')[1]")/create_project.sh ${_proj_name}
 ```
