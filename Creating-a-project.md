@@ -6,7 +6,7 @@ cd proj/${_proj_name}
 
 virtualenv --no-site-packages venv
 source venv/bin/activate
-pip install git+https://github.com/fillest/sapyens.git
+pip install git+https://github.com/fillest/sapyens.git#egg=sapyens
 #or just "pip install sapyens" if you need more stable but older package
 
 pip install -r $(python -c "import imp; print imp.find_module('sapyens')[1]")/requirements_project_fresh.txt
