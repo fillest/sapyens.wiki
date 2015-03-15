@@ -6,10 +6,12 @@ cd proj/${_proj_name}
 
 virtualenv --no-site-packages venv
 source venv/bin/activate
+
+#install sapyens package
 pip install git+https://github.com/fillest/sapyens.git#egg=sapyens
 #or just "pip install sapyens" if you need more stable but older package
 
-#install fresh requirements (versions are not frozen):
+#install fresh requirements for your project (versions are not frozen):
 pip install -r $(python -c "import imp; print imp.find_module('sapyens')[1]")/requirements_project_fresh.txt
 
 #finally create project files using sapyens scaffold:
