@@ -1,8 +1,8 @@
 ```bash
 #Make a directory named as your project package, e.g. "hello_world":
 _proj_name=hello_world
-mkdir proj/${_proj_name}
-cd proj/${_proj_name}
+mkdir ~/proj/${_proj_name}
+cd ~/proj/${_proj_name}
 
 virtualenv --no-site-packages venv
 source venv/bin/activate
