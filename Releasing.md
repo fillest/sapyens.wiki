@@ -1,4 +1,6 @@
 ```bash
+#TODO check https://pypi.python.org/pypi/twine
+
 # Review current version
 grep version setup.py && git tag | tail -1
 git log --decorate --all --oneline --graph `git tag | tail -1`..HEAD
