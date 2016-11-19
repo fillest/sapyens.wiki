@@ -12,8 +12,6 @@ Other topics:
 
 ## Development
 
-[[Releasing the package]]
-
 ### Testing
 ```bash
 virtualenv --no-site-packages venv
@@ -23,3 +21,5 @@ pip install pyramid mock wtforms sqlalchemy psycopg2
 
 python -m unittest discover -v --failfast --catch -s src/sapyens/tests/ -p '*.py'
 ```
+
+[[Releasing the package]]
