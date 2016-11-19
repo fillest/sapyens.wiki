@@ -12,7 +12,7 @@ Other topics:
 
 ## Development
 
-[[Releasing]]
+[[Releasing the package]]
 
 ### Testing
 ```bash
