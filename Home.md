@@ -6,8 +6,8 @@ Sapyens offers a [Pyramid scaffold](http://docs.pylonsproject.org/projects/pyram
 * [[Creating a project using Sapyens scaffold]]
 
 Other topics:
-* [[Docs → sapyens.crud]]
-* [[Docs → sapyens.migrate]]
+* [[sapyens.crud]]
+* [[sapyens.migrate]]
 
 
 ## Development
