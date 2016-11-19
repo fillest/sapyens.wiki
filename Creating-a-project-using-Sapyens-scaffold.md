@@ -24,6 +24,7 @@ pip install -r $(python -c "import imp; print imp.find_module('sapyens')[1]")/re
 $(python -c "import imp; print imp.find_module('sapyens')[1]")/create_project.sh ${_proj_name}
 
 #create a database
+sudo -u postgres createdb --echo ${_proj_name}
 #edit development.ini (your local config)
 
 #run your app:
