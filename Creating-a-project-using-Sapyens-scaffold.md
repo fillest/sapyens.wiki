@@ -1,4 +1,4 @@
-TODO info about scaffold
+_TODO info about scaffold_
 
 Run in a terminal:
 ```bash
